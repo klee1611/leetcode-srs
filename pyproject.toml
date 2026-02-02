@@ -1,0 +1,11 @@
+[project]
+name = "leetcode-srs"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "google-generativeai>=0.8.6",
+    "groq>=1.0.0",
+    "mcp>=1.25.0",
+]

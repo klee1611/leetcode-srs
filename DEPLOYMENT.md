@@ -7,7 +7,7 @@
 The MCP server runs as a subprocess of the client. When you run the client, it automatically starts the server:
 
 ```bash
-uv run --env-file .env client_gemini.py
+uv run --env-file .env client_groq.py
 ```
 
 The server automatically stops when you quit the client (type 'q').
@@ -207,7 +207,7 @@ cp leetcode_srs.db.backup leetcode_srs.db
 
 2. **Environment Variables**: Never commit `.env` to version control
 
-3. **API Keys**: Rotate your Gemini API key regularly
+3. **API Keys**: Rotate your Groq API key regularly
 
 4. **User Isolation**: Run the server as a non-root user
 

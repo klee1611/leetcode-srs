@@ -1,6 +1,6 @@
 # LeetCode SRS Manager
 
-A spaced repetition system (SRS) for LeetCode problems using MCP (Model Context Protocol) and Gemini AI.
+A spaced repetition system (SRS) for LeetCode problems using MCP (Model Context Protocol) and Groq AI.
 
 ## Features
 
@@ -8,7 +8,7 @@ A spaced repetition system (SRS) for LeetCode problems using MCP (Model Context 
 - 📅 Track review schedules with spaced repetition algorithm
 - 📚 List all completed problems
 - 🔄 Submit reviews to adjust future intervals
-- 🤖 AI-powered interface via Gemini
+- 🤖 AI-powered interface via Groq (Llama models)
 
 ## Setup
 
@@ -19,9 +19,11 @@ uv sync
 
 2. Configure environment variables in `.env`:
 ```bash
-GEMINI_API_KEY="your-api-key-here"
+GROQ_API_KEY="your-groq-api-key-here"
 DB_FILE="leetcode_srs.db"
 ```
+
+Get a free API key at: https://console.groq.com/
 
 3. Run database migrations:
 ```bash
@@ -67,7 +69,7 @@ ALTER TABLE problems ADD COLUMN last_reviewed_at TIMESTAMP;
 ### Start the Client
 
 ```bash
-uv run --env-file .env client_gemini.py
+uv run --env-file .env client_groq.py
 ```
 
 ### Available MCP Tools
@@ -105,7 +107,7 @@ uv run --env-file .env client_gemini.py
 
 The project consists of:
 - `server.py` - MCP server with tools
-- `client_gemini.py` - Gemini AI client
+- `client_groq.py` - Groq AI client with Llama models
 - `migrate.py` - Database migration manager
 - `migrations/` - SQL migration files
 
@@ -113,29 +115,11 @@ The project consists of:
 
 MIT
 
-## Using Groq AI Client
+### Why Groq?
 
-As an alternative to Gemini, you can use the Groq client with Llama models:
-
-### Setup
-
-Add your Groq API key to `.env`:
-```bash
-GROQ_API_KEY="your-groq-api-key-here"
-```
-
-Get a free API key at: https://console.groq.com/
-
-### Run Groq Client
-
-```bash
-uv run --env-file .env client_groq.py
-```
-
-The Groq client uses the `llama-3.3-70b-versatile` model which is:
-- ⚡ Extremely fast (using Groq's LPU technology)
-- 🆓 Free tier available
+The client uses Groq's `llama-3.3-70b-versatile` model which offers:
+- ⚡ Extremely fast inference (using Groq's LPU technology)
+- 💰 Lower cost compared to other providers
+- 🆓 Generous free tier available
 - 🧠 Powerful 70B parameter model
 - 🔧 Full function calling support
-
-Both clients work with the same MCP server and share the same database.
